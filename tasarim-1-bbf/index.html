@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>şehremini grup — tasarım 01 (bbf referans konsepti)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../ortak/js/lenis.css" />
+  <link rel="stylesheet" href="./stil.css" />
+</head>
+<body>
+
+  <!-- FIXED 3-SLOT BBF HEADER -->
+  <header class="bbf-header" id="bbfHeader">
+    <a href="#top" class="bbf-brand">
+      <span>şehremini</span>
+      <span class="dots-pair" aria-hidden="true"><span></span><span></span></span>
+    </a>
+
+    <div class="bbf-center-cta">
+      <button type="button" class="pill-btn" id="contactTrigger">
+        <span class="lbl" id="contactTriggerLbl">bize ulaşın</span>
+        <span class="circle">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M5 12h14M13 5l7 7-7 7"/>
+          </svg>
+        </span>
+      </button>
+    </div>
+
+    <button type="button" class="bbf-menu-btn" id="menuOpenBtn">
+      <span>menü</span>
+      <span class="dots-pair" aria-hidden="true"><span></span><span></span></span>
+    </button>
+  </header>
+
+  <!-- RIGHT 610PX SLIDE-OVER NAVIGATION DRAWER -->
+  <div class="drawer-scrim" id="drawerScrim"></div>
+  <aside class="nav-drawer" id="navDrawer" aria-label="Ana menü">
+    <div class="drawer-top">
+      <span class="bbf-brand" style="color:#000">
+        <span>şehremini</span>
+        <span class="dots-pair"><span></span><span></span></span>
+      </span>
+      <button type="button" class="bbf-menu-btn" id="menuCloseBtn" style="color:#000">
+        <span>kapat</span>
+        <span style="font-size:20px;line-height:1">×</span>
+      </button>
+    </div>
+
+    <nav class="drawer-links" id="drawerLinks">
+      <span class="dots-pair gliding-colon" id="glidingColon"><span></span><span></span></span>
+      <a href="#projeler" data-idx="0">projeler (46)</a>
+      <a href="#sirketler" data-idx="1">grup şirketleri (6)</a>
+      <a href="#manifesto" data-idx="2">yatırım vizyonu</a>
+      <a href="#galeri" data-idx="3">mimari & enerji</a>
+      <a href="#vakif" data-idx="4">ersoy vakfı</a>
+      <a href="#iletisim" data-idx="5">iletişim</a>
+    </nav>
+
+    <div class="drawer-langs">
+      <div class="langs">
+        <span class="active">tr</span>
+        <span>en</span>
+      </div>
+      <span class="lc" style="opacity:0.45">ankara · istanbul · balıkesir</span>
+    </div>
+  </aside>
+
+  <!-- FULL-VIEWPORT WHITE CONTACT MODAL (BBF BOTTOM-BORDER FORM) -->
+  <section class="contact-modal" id="contactModal" aria-label="İletişim formu">
+    <div class="contact-grid">
+      <div class="contact-left">
+        <span class="dots-pair" style="margin-bottom:20px"><span></span><span></span></span>
+        <h2 class="title-lg">arsanız, projeniz ya da yatırımınız için ekibimizle konuşun</h2>
+        <p style="margin-top:24px;font-size:16px;color:rgba(0,0,0,0.55);line-height:1.6">
+          ankara merkez: +90 312 466 14 18<br/>
+          istanbul & balıkesir: +90 530 143 14 18<br/>
+          info@sehreminiproje.com.tr
+        </p>
+      </div>
+      <form class="contact-right" onsubmit="event.preventDefault(); alert('Mesajınız Şehremini Grup ekibine iletildi (Demo).'); document.getElementById('contactTrigger').click();">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+          <input class="line-input" type="text" placeholder="adınız soyadınız" required />
+          <input class="line-input" type="tel" placeholder="+90 5xx xxx xx xx" required />
+        </div>
+        <div style="margin-top:18px">
+          <input class="line-input" type="email" placeholder="kurumsal e-posta adresiniz" required />
+        </div>
+        <div style="margin-top:18px">
+          <input class="line-input" type="text" placeholder="konu: şehir planlama, inşaat, enerji veya yatırım ortaklığı" />
+        </div>
+        <div style="margin-top:34px">
+          <div style="font-size:14px;color:rgba(0,0,0,0.5)" class="lc">tercih ettiğiniz iletişim kanalı</div>
+          <div class="method-pills">
+            <button type="button" class="method-pill active">telefon</button>
+            <button type="button" class="method-pill">e-posta</button>
+            <button type="button" class="method-pill">whatsapp</button>
+            <button type="button" class="method-pill">yüz yüze toplantı</button>
+          </div>
+        </div>
+        <p style="margin-top:28px;font-size:13px;color:rgba(0,0,0,0.4)">
+          göndererek kvkk aydınlatma metnini ve gizlilik politikasını onaylamış olursunuz.
+        </p>
+        <div style="margin-top:28px">
+          <button type="submit" class="pill-btn">
+            <span>mesajı gönder</span>
+            <span class="circle">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- SECTION 1: FULL-SCREEN 100SVH VIDEO HERO -->
+  <section class="hero-stage" id="top">
+    <div class="hero-sticky-inner">
+      <video src="../ortak/medya/vid-hero-metropolis.mp4" autoplay muted loop playsinline></video>
+      <div class="hero-scrim"></div>
+      <div class="hero-caption-wrap">
+        <h1 class="hero-h1">
+          şehri planlıyor, yapıyı kuruyor; daha iyi bir yarın için yaşam ve üretim alanları tasarlıyoruz
+        </h1>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIFTING WHITE PAGE CURTAIN -->
+  <main class="white-curtain" id="whiteCurtain">
+
+    <!-- SECTION 2: HERITAGE STATEMENT + DRAGGABLE STAGGERED GALLERY -->
+    <section id="galeri" style="padding-top:140px">
+      <div class="centered-head" style="padding:0 20px">
+        <span class="dots-pair"><span></span><span></span></span>
+        <h2 class="title-lg">2011'den bugüne 6 grup şirketiyle sürdürülebilir mimarlık, inşaat ve enerji yatırımları</h2>
+      </div>
+
+      <!-- KPI Counter Row -->
+      <div class="kpi-row">
+        <div>
+          <div class="kpi-num">2011</div>
+          <div class="kpi-lbl">kuruluş yılı · temmuz</div>
+        </div>
+        <div>
+          <div class="kpi-num">6 şirket</div>
+          <div class="kpi-lbl">proje · yapı · enerji · sanayi · global · sağlık</div>
+        </div>
+        <div>
+          <div class="kpi-num">~700 mwe</div>
+          <div class="kpi-lbl">hizmet verilen yenilenebilir enerji</div>
+        </div>
+        <div>
+          <div class="kpi-num">131.500 m²</div>
+          <div class="kpi-lbl">tasarlanan kamu ve sağlık yapısı</div>
+        </div>
+      </div>
+
+      <!-- Draggable Horizontal Staggered Gallery (Photos + Autoplay Videos) -->
+      <div class="stagger-track-wrap" id="staggerGallery" title="Sürükleyerek gezinin">
+        <div class="stagger-track">
+          <div>
+            <div class="stagger-item s-w1" data-p="24">
+              <img src="../ortak/medya/img-proje-hastane.svg" alt="Pazarcık Devlet Hastanesi" />
+            </div>
+            <div class="stagger-caption">şehremini proje · sağlık yapıları</div>
+          </div>
+
+          <div>
+            <div class="stagger-item s-w2" data-p="-20">
+              <video src="../ortak/medya/vid-construction-crane.mp4" autoplay muted loop playsinline></video>
+            </div>
+            <div class="stagger-caption">şehremini yapı · canlı şantiye & taahhüt (video)</div>
+          </div>
+
+          <div>
+            <div class="stagger-item s-w3" data-p="30">
+              <img src="../ortak/medya/img-kurucesme-otel.svg" alt="Mandarin Oriental Kuruçeşme" />
+            </div>
+            <div class="stagger-caption">mandarin oriental kuruçeşme · istanbul</div>
+          </div>
+
+          <div>
+            <div class="stagger-item s-w4" data-p="-16">
+              <img src="../ortak/medya/img-silifke-kalesi.svg" alt="Silifke Kalesi" />
+            </div>
+            <div class="stagger-caption">silifke kalesi ziyaretçi merkezi</div>
+          </div>
+
+          <div>
+            <div class="stagger-item s-w5" data-p="22">
+              <video src="../ortak/medya/vid-solar-energy.mp4" autoplay muted loop playsinline></video>
+            </div>
+            <div class="stagger-caption">şehremini enerji · ~700 mwe güneş & rüzgâr (video)</div>
+          </div>
+
+          <div>
+            <div class="stagger-item s-w6" data-p="-24">
+              <img src="../ortak/medya/img-sanayi-osb.svg" alt="Marmara OSB" />
+            </div>
+            <div class="stagger-caption">acs marmara · bandırma teknoloji osb</div>
+          </div>
+
+          <div>
+            <div class="stagger-item s-w7" data-p="18">
+              <img src="../ortak/medya/img-bodrum-loft.svg" alt="Bodrum Loft" />
+            </div>
+            <div class="stagger-caption">bodrum loft · turizm mimarisi</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 50/50 2-COLUMN FEATURED DEVELOPMENTS GRID WITH 2-DOT MEDIA SWITCHER -->
+    <section class="section-pad" id="projeler">
+      <div class="centered-head">
+        <span class="dots-pair"><span></span><span></span></span>
+        <h2 class="title-lg">çizdiklerimiz bugün ayakta: seçili mimari ve yatırım başarılarımızı keşfedin</h2>
+      </div>
+
+      <div class="dev-grid">
+        <!-- Card 1 -->
+        <article class="dev-card">
+          <div class="dev-card-media">
+            <div class="dev-slide active">
+              <img src="../ortak/medya/img-proje-hastane.svg" alt="Pazarcık Devlet Hastanesi" />
+            </div>
+            <div class="dev-slide">
+              <img src="../ortak/medya/img-blueprint-cad.svg" alt="Mimari Proje Paftası" />
+            </div>
+            <div class="media-dots">
+              <button type="button" class="m-dot active" aria-label="Görünüm 1"></button>
+              <button type="button" class="m-dot" aria-label="Görünüm 2"></button>
+            </div>
+          </div>
+          <div class="dev-title-row">
+            <h3 class="dev-title">
+              <span class="dots-pair"><span></span><span></span></span>
+              <span>pazarcık devlet hastanesi</span>
+            </h3>
+            <div class="dev-meta">kahramanmaraş · 28.802 m² · sağdaki noktalardan proje/yapı görünümü değiştirin</div>
+          </div>
+        </article>
+
+        <!-- Card 2 (Autoplay Video primary) -->
+        <article class="dev-card">
+          <div class="dev-card-media">
+            <div class="dev-slide active">
+              <video src="../ortak/medya/vid-coastal-pavilion.mp4" autoplay muted loop playsinline></video>
+            </div>
+            <div class="dev-slide">
+              <img src="../ortak/medya/img-kurucesme-otel.svg" alt="Mandarin Oriental Kuruçeşme" />
+            </div>
+            <div class="media-dots">
+              <button type="button" class="m-dot active" aria-label="Video görünümü"></button>
+              <button type="button" class="m-dot" aria-label="Fotoğraf görünümü"></button>
+            </div>
+          </div>
+          <div class="dev-title-row">
+            <h3 class="dev-title">
+              <span class="dots-pair"><span></span><span></span></span>
+              <span>mandarin oriental kuruçeşme</span>
+            </h3>
+            <div class="dev-meta">beşiktaş, istanbul · turizm & kıyı mimarisi (hareketli video)</div>
+          </div>
+        </article>
+
+        <!-- Card 3 (Autoplay Video primary) -->
+        <article class="dev-card">
+          <div class="dev-card-media">
+            <div class="dev-slide active">
+              <video src="../ortak/medya/vid-urban-masterplan.mp4" autoplay muted loop playsinline></video>
+            </div>
+            <div class="dev-slide">
+              <img src="../ortak/medya/img-sanayi-osb.svg" alt="Marmara OSB" />
+            </div>
+            <div class="media-dots">
+              <button type="button" class="m-dot active" aria-label="Video görünümü"></button>
+              <button type="button" class="m-dot" aria-label="Fotoğraf görünümü"></button>
+            </div>
+          </div>
+          <div class="dev-title-row">
+            <h3 class="dev-title">
+              <span class="dots-pair"><span></span><span></span></span>
+              <span>marmara yüksek teknoloji osb</span>
+            </h3>
+            <div class="dev-meta">bandırma, balıkesir · sanayi & üretim üssü (hareketli video)</div>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="dev-card">
+          <div class="dev-card-media">
+            <div class="dev-slide active">
+              <img src="../ortak/medya/img-rtuk-istanbul.svg" alt="RTÜK İstanbul Hizmet Binası" />
+            </div>
+            <div class="dev-slide">
+              <img src="../ortak/medya/img-bodrum-loft.svg" alt="Bodrum Loft" />
+            </div>
+            <div class="media-dots">
+              <button type="button" class="m-dot active" aria-label="Görünüm 1"></button>
+              <button type="button" class="m-dot" aria-label="Görünüm 2"></button>
+            </div>
+          </div>
+          <div class="dev-title-row">
+            <h3 class="dev-title">
+              <span class="dots-pair"><span></span><span></span></span>
+              <span>rtük istanbul & bodrum loft</span>
+            </h3>
+            <div class="dev-meta">kamu yapıları & ege turizm yerleşimleri · 2015–2026</div>
+          </div>
+        </article>
+      </div>
+
+      <div class="centered-head" style="margin-top:120px;margin-bottom:0">
+        <h3 class="title-lg" style="font-size:clamp(22px,2vw,34px)">46 seçili projenin tamamını ve yatırım alanlarımızı inceleyin</h3>
+        <a href="#sirketler" class="pill-btn">
+          <span>tüm projeleri keşfet</span>
+          <span class="circle">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M5 12h14M13 5l7 7-7 7"/>
+            </svg>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION 4: FULL-BLEED 100SVH MANIFESTO PORTAL (INVERTS HEADER TO WHITE) -->
+    <section class="manifesto-portal" id="manifesto">
+      <img src="../ortak/medya/img-canik-donusum.svg" alt="Şehremini Kentsel Dönüşüm" />
+      <div class="portal-colon-bg" aria-hidden="true">
+        <span></span><span></span>
+      </div>
+      <div class="portal-copy">
+        <p>
+          biz şehremini: — arsadan ruhsata, mimari projeden anahtar teslim inşaata, yenilenebilir enerjiden sağlık ve sanayiye uzanan altı şirketli bütüncül yatırım ekosistemi.
+        </p>
+        <div class="motto-triad">
+          <span class="motto-seg">planla.</span>
+          <span class="motto-seg">inşa et.</span>
+          <span class="motto-seg">yaşat.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: 16-COLUMN EDITORIAL NARRATIVE & ASYMMETRIC 4-PHOTO COLLAGE -->
+    <section class="section-pad" id="sirketler">
+      <div class="collage-grid">
+        <div class="collage-text">
+          <span class="dots-pair" style="margin-bottom:22px"><span></span><span></span></span>
+          <p>
+            <strong>şehremini proje</strong> ve <strong>şehremini yapı</strong> ile kamu ve özel sektöre şehir planlama, kentsel dönüşüm, restorasyon ve üstyapı taahhüt hizmetleri sunuyoruz.
+          </p>
+          <p>
+            <strong>şehremini enerji</strong> (~700 mwe), <strong>acs marmara</strong> (sanayi üretimi), <strong>şehremini global</strong> (dış ticaret) ve <strong>enr ilaç medikal</strong> (sağlık yatırımları) ile geleceğin ekonomisini inşa ediyoruz.
+          </p>
+          <div style="margin-top:34px">
+            <a href="#vakif" class="pill-btn">
+              <span>grup şirketlerini tanı</span>
+              <span class="circle">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M5 12h14M13 5l7 7-7 7"/>
+                </svg>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <div class="collage-box collage-p1" data-p="-25">
+          <img src="../ortak/medya/img-yapi-santiye.svg" alt="Şehremini Yapı" />
+        </div>
+
+        <div class="collage-box collage-p2" data-p="20">
+          <img src="../ortak/medya/img-enerji-ges.svg" alt="Şehremini Enerji" />
+        </div>
+
+        <div class="collage-box collage-p3" data-p="-18">
+          <img src="../ortak/medya/img-aybu-kampus.svg" alt="AYBÜ Yaşam Merkezi" />
+        </div>
+
+        <div class="collage-box collage-p4" id="vakif" data-p="15">
+          <img src="../ortak/medya/img-ersoy-vakif.svg" alt="Ersoy Eğitim Kültür ve Sanat Vakfı" />
+        </div>
+      </div>
+
+      <div class="centered-head" style="margin-top:130px;margin-bottom:20px">
+        <span class="dots-pair"><span></span><span></span></span>
+        <h2 class="title-lg">kazandığımızı paylaşmak için kurduğumuz ersoy vakfı ve yeni yatırımlarımız için tanışalım</h2>
+        <button type="button" class="pill-btn" onclick="document.getElementById('contactTrigger').click()">
+          <span>ekibimizle görüşün</span>
+          <span class="circle">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M5 12h14M13 5l7 7-7 7"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 6: MINIMALIST SINGLE-COLUMN CENTERED BBF FOOTER -->
+    <footer class="bbf-footer" id="iletisim">
+      <div class="footer-big-logo">
+        <span>şehremini</span>
+        <span class="dots-pair"><span></span><span></span></span>
+      </div>
+
+      <nav class="footer-vnav">
+        <a href="#projeler">projeler</a>
+        <a href="#sirketler">grup şirketleri</a>
+        <a href="#manifesto">yatırımlar</a>
+        <a href="#galeri">sürdürülebilirlik</a>
+        <a href="#vakif">ersoy vakfı</a>
+        <a href="#top" onclick="event.preventDefault();document.getElementById('contactTrigger').click()">iletişim</a>
+      </nav>
+
+      <div class="footer-offices lc">
+        <div><strong>ankara merkez:</strong> mustafa kemal mah. barış sitesi 2084. sok. no: 3, çankaya / ankara · +90 312 466 14 18</div>
+        <div><strong>istanbul ofis:</strong> dudullu osb mah. imes yönetim merkezi, ümraniye / istanbul · +90 530 143 14 18</div>
+        <div><strong>balıkesir ofis:</strong> marmara yüksek teknoloji ve makine ihtisas osb, bandırma</div>
+        <div style="margin-top:8px"><a href="mailto:info@sehreminiproje.com.tr" class="underline-draw">info@sehreminiproje.com.tr</a></div>
+      </div>
+
+      <div class="footer-socials">
+        <a href="#iletisim" class="underline-draw">linkedin</a>
+        <a href="#iletisim" class="underline-draw">instagram</a>
+        <a href="#iletisim" class="underline-draw">youtube</a>
+        <a href="#iletisim" class="underline-draw">kurumsal katalog (pdf)</a>
+      </div>
+
+      <div class="motto-triad" style="color:#000;margin-top:10px">
+        <span>planla.</span>
+        <span>inşa et.</span>
+        <span>yaşat.</span>
+      </div>
+
+      <div class="footer-legal">
+        <span>© şehremini grup 2026</span>
+        <div style="display:flex;gap:22px">
+          <a href="../tasarim-2-som/index.html" class="underline-draw">tasarım 2 (som konsepti)</a>
+          <a href="../tasarim-3-zha/index.html" class="underline-draw">tasarım 3 (zha konsepti)</a>
+          <a href="../index.html" class="underline-draw">tüm tasarımlar</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- FLOATING QUICK DESIGN SWITCHER FOR CLIENT REVIEW -->
+  <div class="design-Floating-Bar">
+    <a href="../index.html">vitrin</a>
+    <a href="./index.html" class="current">01 · bbf</a>
+    <a href="../tasarim-2-som/index.html">02 · som</a>
+    <a href="../tasarim-3-zha/index.html">03 · zha</a>
+  </div>
+
+  <script src="../ortak/js/lenis.min.js"></script>
+  <script src="../ortak/js/gsap.min.js"></script>
+  <script src="../ortak/js/ScrollTrigger.min.js"></script>
+  <script src="./uygulama.js"></script>
+</body>
+</html>

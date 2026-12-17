@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ŞEHREMİNİ GRUP — Tasarım 03 (ZHA Referans Konsepti)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../ortak/js/lenis.css" />
+  <link rel="stylesheet" href="./stil.css" />
+</head>
+<body>
+
+  <!-- 1. DUAL-STATE 64PX FIXED ZHA HEADER -->
+  <header class="zha-header" id="zhaHeader">
+    <a href="#top" class="zha-logo">ŞEHREMİNİ</a>
+
+    <nav class="zha-inline-nav" aria-label="Birincil menü">
+      <a href="#peek">PROJELER</a>
+      <button type="button" class="mega-open-trigger">UZMANLIK & ŞİRKETLER ⌄</button>
+      <a href="#pratik">GRUP PRATİĞİ</a>
+      <a href="#teknoloji">AR-GE & ENERJİ</a>
+      <a href="#surdurulebilirlik">ERSOY VAKFI</a>
+      <a href="#iletisim">İLETİŞİM</a>
+    </nav>
+
+    <div class="zha-right-actions">
+      <button type="button" id="zhaSearchToggle" aria-label="Sitede ara">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.3" y2="16.3"></line>
+        </svg>
+      </button>
+      <span class="zha-v-div"></span>
+      <button type="button" class="zha-burger mega-open-trigger" id="zhaBurgerBtn" aria-label="Menüyü aç/kapat">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+          <line x1="3" y1="7" x2="21" y2="7"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="17" x2="21" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ROUNDED-BOTTOM WHITE 2-COLUMN ZHA MEGA-MENU WITH HOVER PREVIEW PHOTO -->
+  <div class="zha-mega" id="zhaMega">
+    <div class="zha-mega-list">
+      <a href="#uzmanlik" class="zha-mega-item active" data-img="../ortak/medya/img-proje-hastane.svg" data-cap="PAZARCIK DEVLET HASTANESİ · 28.802 m²">
+        <span>Şehremini Proje — Mimarlık & Planlama</span><span class="arr">→</span>
+      </a>
+      <a href="#uzmanlik" class="zha-mega-item" data-img="../ortak/medya/img-yapi-santiye.svg" data-cap="ŞEHREMİNİ YAPI · ÜSTYAPI & TAAHHÜT">
+        <span>Şehremini Yapı — İnşaat & Restorasyon</span><span class="arr">→</span>
+      </a>
+      <a href="#teknoloji" class="zha-mega-item" data-img="../ortak/medya/img-enerji-ges.svg" data-cap="ŞEHREMİNİ ENERJİ · ~700 MWe PORTFÖY">
+        <span>Şehremini Enerji — Yenilenebilir Enerji</span><span class="arr">→</span>
+      </a>
+      <a href="#uzmanlik" class="zha-mega-item" data-img="../ortak/medya/img-sanayi-osb.svg" data-cap="ACS MARMARA · BANDIRMA TEKNOLOJİ OSB">
+        <span>ACS Marmara — Sanayi & Yüksek Teknoloji</span><span class="arr">→</span>
+      </a>
+      <a href="#surdurulebilirlik" class="zha-mega-item" data-img="../ortak/medya/img-ersoy-vakif.svg" data-cap="ERSOY EĞİTİM KÜLTÜR VE SANAT VAKFI">
+        <span>Ersoy Vakfı & Sürdürülebilirlik</span><span class="arr">→</span>
+      </a>
+    </div>
+
+    <div class="zha-mega-preview">
+      <img id="megaPreviewImg" src="../ortak/medya/img-proje-hastane.svg" alt="Önizleme" />
+      <div class="zha-mega-pill" id="megaPreviewCap">PAZARCIK DEVLET HASTANESİ · 28.802 m²</div>
+    </div>
+  </div>
+
+  <!-- INSET ROUNDED WHITE SEARCH BAR -->
+  <div class="zha-search-bar" id="zhaSearchBar">
+    <input type="text" placeholder="Proje, şehir, enerji yatırımı veya şirket ara..." />
+    <button type="button" onclick="document.getElementById('zhaSearchBar').classList.remove('open')" style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#000">
+      ARAMAK İÇİN ENTER →
+    </button>
+  </div>
+
+  <!-- 2. INTERACTIVE WEBGL PARAMETRIC LENS REFRACTION & CHROMATIC RIPPLE HERO -->
+  <section class="zha-hero" id="top">
+    <canvas id="zhaWebglHero"></canvas>
+    <div class="zha-hero-vignette"></div>
+
+    <div class="zha-hero-text">
+      <h1 class="zha-display-stack">
+        <span>Şehri</span>
+        <span>Geleceğe</span>
+        <span>Taşıyoruz</span>
+      </h1>
+
+      <div class="zha-hero-pills" id="webglPills">
+        <button type="button" class="zha-slide-pill active" data-idx="0">01 · Mimari</button>
+        <button type="button" class="zha-slide-pill" data-idx="1">02 · Kıyı & Turizm</button>
+        <button type="button" class="zha-slide-pill" data-idx="2">03 · Enerji</button>
+        <button type="button" class="zha-slide-pill" data-idx="3">04 · Kampüs</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PARAMETRIC TEAL -> WHITE SCROLL-ILLUMINATED MANIFESTO -->
+  <section class="zha-manifesto" id="manifestoSec">
+    <h2 class="zha-manifesto-lead">2011'den bu yana planlıyor, tasarlıyor, inşa ediyor ve dönüştürüyoruz</h2>
+    <div class="zha-manifesto-clip" id="zhaClipText">
+      Ankara'dan İstanbul ve Bandırma'ya uzanan altı uzman şirketimizle; 131.500 m² kamusal yapı tasarımını, yaklaşık 700 MWe yenilenebilir enerji mühendisliğini, yüksek teknoloji sanayi bölgelerini ve sağlık yatırımlarını tek bir akışkan vizyonda birleştiriyoruz.
+    </div>
+  </section>
+
+  <!-- 4. FULL-BLEED SILENT ARCHITECTURAL VIDEO INTERLUDE -->
+  <section class="zha-bleed-reel" aria-label="Şehremini Mimari ve Şantiye Akışı">
+    <video src="../ortak/medya/vid-construction-crane.mp4" autoplay muted loop playsinline></video>
+  </section>
+
+  <!-- 5. HORIZONTAL PEEK FOCUS-CAROUSEL (01 / 05 + FROSTED CIRCULAR ARROWS) -->
+  <section class="peek-sec" id="peek">
+    <div class="zha-wrap">
+      <div class="heading-side">
+        <span class="zha-eyebrow">Seçili Portföy & Gündem</span>
+        <div>
+          <h2 class="zha-h2">Şehremini Grup'tan Öne Çıkan Yapılar ve Yatırımlar</h2>
+          <p class="zha-sub">Kamu hastanelerinden Boğaziçi kıyı yapılarına, yüksek teknoloji OSB masterplanlarından güneş santrallerine uzanan 46 seçili proje.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="peek-viewport">
+      <button type="button" class="frosted-arrow prev" id="peekPrev" aria-label="Önceki slayt">←</button>
+      <button type="button" class="frosted-arrow next" id="peekNext" aria-label="Sonraki slayt">→</button>
+
+      <div class="peek-track" id="peekTrack">
+        <article class="peek-slide">
+          <img src="../ortak/medya/img-proje-hastane.svg" alt="Pazarcık Devlet Hastanesi" />
+          <div class="peek-inset-card">
+            <div class="peek-card-top">
+              <span class="black-pill">SAĞLIK MİMARİSİ</span>
+              <div class="peek-counter"><strong>01</strong> <span>/ 05</span></div>
+            </div>
+            <h3>Pazarcık Devlet Hastanesi — 28.802 m² Çağdaş Şifa Kampüsü</h3>
+          </div>
+        </article>
+
+        <article class="peek-slide">
+          <img src="../ortak/medya/img-kurucesme-otel.svg" alt="Mandarin Oriental Kuruçeşme" />
+          <div class="peek-inset-card">
+            <div class="peek-card-top">
+              <span class="black-pill">TURİZM & KIYI</span>
+              <div class="peek-counter"><strong>02</strong> <span>/ 05</span></div>
+            </div>
+            <h3>Mandarin Oriental Kuruçeşme — Boğaziçi Kıyı Planlama & Silüet</h3>
+          </div>
+        </article>
+
+        <article class="peek-slide">
+          <img src="../ortak/medya/img-enerji-ges.svg" alt="Burdur GES" />
+          <div class="peek-inset-card">
+            <div class="peek-card-top">
+              <span class="black-pill">HABER · ENERJİ</span>
+              <div class="peek-counter"><strong>03</strong> <span>/ 05</span></div>
+            </div>
+            <h3>Burdur Güneş Santrali Yatırımını Ford Otosan Hayata Geçiriyor</h3>
+          </div>
+        </article>
+
+        <article class="peek-slide">
+          <img src="../ortak/medya/img-sanayi-osb.svg" alt="Marmara OSB" />
+          <div class="peek-inset-card">
+            <div class="peek-card-top">
+              <span class="black-pill">ENDÜSTRİ & OSB</span>
+              <div class="peek-counter"><strong>04</strong> <span>/ 05</span></div>
+            </div>
+            <h3>Marmara Yüksek Teknoloji ve Makine İhtisas OSB — Bandırma</h3>
+          </div>
+        </article>
+
+        <article class="peek-slide">
+          <img src="../ortak/medya/img-silifke-kalesi.svg" alt="Silifke Kalesi" />
+          <div class="peek-inset-card">
+            <div class="peek-card-top">
+              <span class="black-pill">MİMARİ KORUMA</span>
+              <div class="peek-counter"><strong>05</strong> <span>/ 05</span></div>
+            </div>
+            <h3>Silifke Kalesi Ziyaretçi Merkezi & Kültürel Miras Restorasyonu</h3>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 3-COLUMN 1PX-HAIRLINE EXPERTISE & 6 GROUP COMPANIES GRID -->
+  <section class="expertise-sec" id="uzmanlik">
+    <div class="zha-wrap">
+      <div class="heading-side">
+        <span class="zha-eyebrow">Grup Ekosistemi</span>
+        <div>
+          <h2 class="zha-h2">Geniş Uzmanlık Alanlarımızı ve 6 Şirketimizi Keşfedin</h2>
+          <p class="zha-sub">Şehir planlamadan üstyapı taahhüdüne, yenilenebilir enerjiden sağlık turizmine entegre değer zinciri.</p>
+        </div>
+      </div>
+
+      <div class="hairline-3grid">
+        <article class="zha-cell">
+          <div class="zha-cell-img"><img src="../ortak/medya/img-canik-donusum.svg" alt="Şehremini Proje" /></div>
+          <div class="zha-cell-foot"><h4>Şehremini Proje</h4><span>→</span></div>
+          <p class="zha-cell-sub">Şehir ve bölge planlama, mimarlık, kentsel dönüşüm, restorasyon ve harita/imar uygulamaları.</p>
+        </article>
+
+        <article class="zha-cell">
+          <div class="zha-cell-img"><img src="../ortak/medya/img-yapi-santiye.svg" alt="Şehremini Yapı" /></div>
+          <div class="zha-cell-foot"><h4>Şehremini Yapı</h4><span>→</span></div>
+          <p class="zha-cell-sub">Üstyapı projeleri, restorasyon uygulamaları, yapı tadilatları ve anahtar teslim iç mimari.</p>
+        </article>
+
+        <article class="zha-cell">
+          <div class="zha-cell-img"><img src="../ortak/medya/img-enerji-ges.svg" alt="Şehremini Enerji" /></div>
+          <div class="zha-cell-foot"><h4>Şehremini Enerji</h4><span>→</span></div>
+          <p class="zha-cell-sub">Güneş, rüzgâr, su ve biyogazda ~700 MWe yenilenebilir enerji mühendisliği ve portföy yönetimi.</p>
+        </article>
+
+        <article class="zha-cell">
+          <div class="zha-cell-img"><img src="../ortak/medya/img-sanayi-osb.svg" alt="ACS Marmara" /></div>
+          <div class="zha-cell-foot"><h4>ACS Marmara</h4><span>→</span></div>
+          <p class="zha-cell-sub">Bandırma Marmara OSB’de yüksek katma değerli sanayi ve ihracat odaklı üretim yatırımı.</p>
+        </article>
+
+        <article class="zha-cell">
+          <div class="zha-cell-img"><img src="../ortak/medya/img-bodrum-loft.svg" alt="Şehremini Global" /></div>
+          <div class="zha-cell-foot"><h4>Şehremini Global</h4><span>→</span></div>
+          <p class="zha-cell-sub">Küresel pazar çeşitliliğini artıran uluslararası dış ticaret, tedarik ve ihracat ağı.</p>
+        </article>
+
+        <article class="zha-cell">
+          <div class="zha-cell-img"><img src="../ortak/medya/img-rtuk-istanbul.svg" alt="ENR İlaç Medikal" /></div>
+          <div class="zha-cell-foot"><h4>ENR İlaç Medikal</h4><span>→</span></div>
+          <p class="zha-cell-sub">Ecza deposu, medikal ürün tedariki ve A Grubu seyahat acentasıyla sağlık turizmi çözümleri.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. LAYERED ABOUT THE PRACTICE + FROSTED WATCH NOW FULLSCREEN VIDEO TRIGGER -->
+  <section class="layered-practice" id="pratik">
+    <img class="layered-bg" src="../ortak/medya/img-aybu-kampus.svg" alt="Parametrik Kampüs" />
+
+    <div class="layered-left">
+      <span class="zha-eyebrow" style="color:#d4d4d4">Hakkımızda · Kurumsal Pratik</span>
+      <h2 class="zha-h2" style="margin-top:10px">Çizimden Şantiyeye Tek Merkezli Mimari Güç</h2>
+      <p class="zha-sub" style="color:#d8d8d8;margin-bottom:32px">
+        2011 Temmuz ayında başlayan yolculuğumuzda, arsayı, kentsel işlevi ve mühendislik fizibilitesini aynı masada buluşturarak kamu ve özel sektör için zamana direnen yapılar üretiyoruz.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:14px">
+        <a href="#teknoloji" class="btn-solid-white">ŞEHREMİNİ İÇERİDEN →</a>
+        <a href="#iletisim" class="btn-ghost-white">YÖNETİM & EKİP →</a>
+      </div>
+    </div>
+
+    <div class="layered-right">
+      <div class="floating-studio-card">
+        <img src="../ortak/medya/img-studio-merdiven.svg" alt="Şehremini Stüdyo" />
+        <button type="button" class="watch-now-circle" id="openFilmBtn">
+          FİLMİ<br/>İZLE ▶
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. ELEVATED #141414 ROUNDED RESEARCH & PARAMETRIC ENGINEERING VIDEO CARD -->
+  <section class="elevated-split" id="teknoloji">
+    <div>
+      <span class="zha-eyebrow">Mühendislik & Dijital Planlama</span>
+      <h2 class="zha-h2" style="margin-top:10px">Her Zaman Eğrinin Bir Adım Önünde</h2>
+      <p class="zha-sub" style="margin-bottom:30px">
+        Büyük açıklıklı kamusal örtülerden yüksek teknoloji OSB altyapılarına ve BIM tabanlı kentsel dönüşüm simülasyonlarına kadar tüm projelerimizde ileri mühendislik metodolojileri kullanıyoruz.
+      </p>
+      <a href="#peek" class="btn-solid-white">MÜHENDİSLİK YAKLAŞIMIMIZ →</a>
+    </div>
+
+    <div class="rounded-reel">
+      <video src="../ortak/medya/vid-parametric-dome.mp4" autoplay muted loop playsinline></video>
+    </div>
+  </section>
+
+  <!-- 9. MIRRORED SUSTAINABILITY & ERSOY FOUNDATION VIDEO CARD -->
+  <section class="elevated-split mirrored" id="surdurulebilirlik">
+    <div class="rounded-reel">
+      <video src="../ortak/medya/vid-solar-energy.mp4" autoplay muted loop playsinline></video>
+    </div>
+
+    <div>
+      <span class="zha-eyebrow">Sürdürülebilirlik & Ersoy Vakfı</span>
+      <h2 class="zha-h2" style="margin-top:10px">Gelecek Kuşaklar ve Kalıcılık İçin Tasarlıyoruz</h2>
+      <p class="zha-sub" style="margin-bottom:30px">
+        ~700 MWe temiz enerji portföyümüzün yanı sıra, 2022'de kurduğumuz Ersoy Eğitim Kültür ve Sanat Vakfı aracılığıyla kazandığımızı eğitim, kültür ve sanatla paylaşıyoruz.
+      </p>
+      <a href="#iletisim" class="btn-solid-white">VAKIF & SÜRDÜRÜLEBİLİRLİK →</a>
+    </div>
+  </section>
+
+  <!-- FULLSCREEN VIDEO MODAL -->
+  <div class="film-modal" id="filmModal">
+    <button type="button" class="film-close" id="closeFilmBtn">KAPAT ×</button>
+    <video id="modalVideo" src="../ortak/medya/vid-urban-masterplan.mp4" controls muted loop playsinline></video>
+  </div>
+
+  <!-- 10. INSET ROUNDED MONOCHROME ARCHITECTURAL FOOTER -->
+  <footer class="zha-footer" id="iletisim">
+    <img class="zha-footer-bg" src="../ortak/medya/img-aybu-kampus.svg" alt="" />
+    <div class="zha-footer-inner">
+      <div class="zha-footer-top">
+        <div class="zha-logo">ŞEHREMİNİ GRUP</div>
+        <div class="zha-footer-nav">
+          <a href="mailto:info@sehreminiproje.com.tr">İLETİŞİM</a>
+          <a href="#uzmanlik">ŞİRKETLER (6)</a>
+          <a href="#peek">PROJELER (46)</a>
+          <a href="#surdurulebilirlik">ERSOY VAKFI</a>
+        </div>
+      </div>
+
+      <p style="margin-top:28px;font-size:14px;color:#b8b8b8;max-width:860px;line-height:1.65">
+        <strong>Ankara Merkez:</strong> Mustafa Kemal Mah. Barış Sitesi 2084. Sok. No: 3, Çankaya / Ankara (+90 312 466 14 18)<br/>
+        <strong>İstanbul Ofis:</strong> Dudullu OSB Mah. İmes Yönetim Merkezi, Ümraniye / İstanbul (+90 530 143 14 18)<br/>
+        <strong>Balıkesir Ofis:</strong> Marmara Yüksek Teknoloji ve Makine İhtisas OSB, Bandırma &nbsp;·&nbsp; info@sehreminiproje.com.tr
+      </p>
+
+      <div class="zha-footer-bottom">
+        <div style="display:flex;gap:22px;flex-wrap:wrap">
+          <a href="../tasarim-1-bbf/index.html">TASARIM 1 (BBF)</a>
+          <a href="../tasarim-2-som/index.html">TASARIM 2 (SOM)</a>
+          <a href="../index.html">SUNUM VİTRİNİ</a>
+          <a href="#top">KVKK & GİZLİLİK</a>
+        </div>
+        <span>©2026 ŞEHREMİNİ GRUP</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING DESIGN SWITCHER -->
+  <div class="design-Floating-Bar">
+    <a href="../index.html">Vitrin</a>
+    <a href="../tasarim-1-bbf/index.html">01 · BBF</a>
+    <a href="../tasarim-2-som/index.html">02 · SOM</a>
+    <a href="./index.html" class="current">03 · ZHA</a>
+  </div>
+
+  <script src="../ortak/js/lenis.min.js"></script>
+  <script src="../ortak/js/gsap.min.js"></script>
+  <script src="../ortak/js/ScrollTrigger.min.js"></script>
+  <script src="./uygulama.js"></script>
+</body>
+</html>

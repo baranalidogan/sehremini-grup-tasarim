@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Şehremini Grup — Web Tasarım Konsept Sunumu (3 Alternatif)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #08090c;
+      color: #f4f4f6;
+      font-family: 'Inter', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    a { color: inherit; text-decoration: none; }
+    .hub {
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 64px 36px 56px;
+      width: 100%;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #d9ac6b;
+    }
+    h1 {
+      margin-top: 12px;
+      font-size: clamp(30px, 3.6vw, 52px);
+      font-weight: 300;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+    }
+    .sub {
+      margin-top: 14px;
+      max-width: 720px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: #9ca3af;
+    }
+    .cards {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .card {
+      background: #111318;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(217, 172, 107, 0.6);
+    }
+    .preview {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #000;
+      overflow: hidden;
+    }
+    .preview video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s ease;
+    }
+    .card:hover .preview video {
+      transform: scale(1.05);
+    }
+    .tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(0,0,0,0.72);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 5px 11px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .body {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .body h2 {
+      font-size: 22px;
+      font-weight: 400;
+      letter-spacing: -0.015em;
+    }
+    .ref {
+      margin-top: 4px;
+      font-size: 12px;
+      color: #d9ac6b;
+    }
+    .desc {
+      margin-top: 14px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #9ca3af;
+      flex: 1;
+    }
+    .cta {
+      margin-top: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 18px;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #000000;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: background 0.2s;
+    }
+    .card:hover .cta {
+      background: #d9ac6b;
+    }
+    footer {
+      max-width: 1460px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 36px 36px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      color: #6b7280;
+    }
+    @media (max-width: 980px) {
+      .cards { grid-template-columns: 1fr; }
+      .hub { padding: 40px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="hub">
+    <span class="eyebrow">ŞEHREMİNİ GRUP · DİJİTAL KİMLİK & WEB TASARIM ALTERNATİFLERİ</span>
+    <h1>Üç Küresel Mimarlık Referansı, Üç Özgün Deneyim</h1>
+    <p class="sub">
+      Şehremini Grup’un 6 şirketli ekosistemi (Planlama, Mimarlık, İnşaat, ~700 MWe Enerji, Sanayi, Dış Ticaret ve Sağlık) için hazırlanan; 60 FPS Lenis akıcı kaydırma, GSAP geçişleri, hareketli videolar ve WebGL efektlerine sahip 3 interaktif konsept.
+    </p>
+
+    <div class="cards">
+      <!-- DESIGN 1: BBF -->
+      <a href="./tasarim-1-bbf/index.html" class="card">
+        <div class="preview">
+          <video src="./ortak/medya/vid-hero-metropolis.mp4" autoplay muted loop playsinline></video>
+          <span class="tag">Konsept 01</span>
+        </div>
+        <div class="body">
+          <h2>Minimalist Beyaz & Yaşam Vitrini</h2>
+          <div class="ref">Referans Esin: BBF.com Mimarisi</div>
+          <p class="desc">
+            Saf beyaz/siyah kontrastı, karakteristik küçük harf tipografisi, ":" ikili nokta motifi, tam ekran video üzerine perde gibi yükselen sayfa akışı, sürüklenebilir asimetrik galeri ve kart üstü çift medya değiştirici.
+          </p>
+          <div class="cta"><span>Tasarım 01'i İncele</span><span>→</span></div>
+        </div>
+      </a>
+
+      <!-- DESIGN 2: SOM -->
+      <a href="./tasarim-2-som/index.html" class="card">
+        <div class="preview">
+          <video src="./ortak/medya/vid-construction-crane.mp4" autoplay muted loop playsinline></video>
+          <span class="tag">Konsept 02</span>
+        </div>
+        <div class="body">
+          <h2>İsviçre Monograf & 1px Izgara</h2>
+          <div class="ref">Referans Esin: SOM.com (Skidmore, Owings & Merrill)</div>
+          <p class="desc">
+            Saf siyah (#000) zemin üzerinde 1px jilet inceliğinde 16 sütunlu mimari ızgara, 3 videolu sabit perde Hero, 3 sütunlu sektör mega-menüsü, sağdan kayan filtreli arama çekmecesi ve beyaz zeminli portföy dizini.
+          </p>
+          <div class="cta"><span>Tasarım 02'yi İncele</span><span>→</span></div>
+        </div>
+      </a>
+
+      <!-- DESIGN 3: ZHA -->
+      <a href="./tasarim-3-zha/index.html" class="card">
+        <div class="preview">
+          <video src="./ortak/medya/vid-parametric-dome.mp4" autoplay muted loop playsinline></video>
+          <span class="tag">Konsept 03</span>
+        </div>
+        <div class="body">
+          <h2>Parametrik Optik & Buzlu Cam</h2>
+          <div class="ref">Referans Esin: ZHA.com (Zaha Hadid Architects)</div>
+          <p class="desc">
+            Gerçek zamanlı WebGL optik kırılmalı Shader Hero, turkuazdan beyaza kaydırdıkça aydınlanan manifesto, buzlu cam üst bar, görsel önizlemeli beyaz mega-menü, 01/05 yatay peek-carousel ve tam ekran film modalı.
+          </p>
+          <div class="cta"><span>Tasarım 03'ü İncele</span><span>→</span></div>
+        </div>
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    <span>Şehremini Grup — Planlama · Mimarlık · İnşaat · Enerji · Sanayi · Sağlık</span>
+    <span>Her tasarımın sol alt köşesindeki hızlı geçiş çubuğuyla konseptler arasında anında geçiş yapabilirsiniz.</span>
+  </footer>
+</body>
+</html>

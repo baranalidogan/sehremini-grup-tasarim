@@ -1,0 +1,766 @@
+:root {
+  --bg: #000000;
+  --card-dark: #141414;
+  --card-cool: #e8e9eb;
+  --ink: #ffffff;
+  --muted: #a3a3a3;
+  --teal-dim: #1d565b;
+  --line: rgba(255, 255, 255, 0.16);
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'DM Sans', 'Inter', -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.zha-wrap {
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: 0 36px;
+}
+
+/* 1. DUAL-STATE 64PX FIXED ZHA HEADER */
+.zha-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  z-index: 100;
+  padding: 0 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.35s ease, color 0.25s ease, backdrop-filter 0.35s ease;
+}
+.zha-header.compact {
+  background: rgba(12, 12, 14, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.zha-header.menu-open {
+  background: #ffffff !important;
+  color: #000000 !important;
+  backdrop-filter: none;
+}
+.zha-logo {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.zha-inline-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.zha-header.compact .zha-inline-nav,
+.zha-header.menu-open .zha-inline-nav {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-6px);
+  position: absolute;
+  right: 120px;
+}
+.zha-inline-nav a, .zha-inline-nav button {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.88);
+}
+.zha-inline-nav a:hover, .zha-inline-nav button:hover {
+  color: #ffffff;
+}
+.zha-right-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.zha-v-div {
+  width: 1px;
+  height: 18px;
+  background: currentColor;
+  opacity: 0.25;
+}
+.zha-burger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+}
+.zha-header.compact .zha-burger,
+.zha-header.menu-open .zha-burger {
+  display: inline-flex;
+}
+
+/* ROUNDED-BOTTOM WHITE 2-COLUMN ZHA MEGA-MENU */
+.zha-mega {
+  position: fixed;
+  top: 64px;
+  left: 16px;
+  right: 16px;
+  z-index: 98;
+  background: #ffffff;
+  color: #000000;
+  border-radius: 0 0 14px 14px;
+  padding: 36px 42px 42px;
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 40px;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.65);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-12px);
+  transition: opacity 0.32s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.zha-mega.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.zha-mega-list {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+.zha-mega-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: clamp(22px, 2.1vw, 30px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: #9ca3af;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.07);
+  transition: color 0.2s, padding-left 0.25s;
+}
+.zha-mega-item span.arr {
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: all 0.25s;
+}
+.zha-mega-item:hover, .zha-mega-item.active {
+  color: #000000;
+  padding-left: 8px;
+}
+.zha-mega-item:hover span.arr, .zha-mega-item.active span.arr {
+  opacity: 1;
+  transform: translateX(0);
+}
+.zha-mega-preview {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: #111;
+}
+.zha-mega-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.zha-mega-pill {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  background: rgba(10, 10, 12, 0.68);
+  backdrop-filter: blur(12px);
+  color: #ffffff;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* INSET ROUNDED WHITE SEARCH PILL BAR */
+.zha-search-bar {
+  position: fixed;
+  top: 74px;
+  left: 16px;
+  right: 16px;
+  z-index: 99;
+  background: #ffffff;
+  color: #000000;
+  border-radius: 12px;
+  padding: 18px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-10px);
+  transition: all 0.28s ease;
+}
+.zha-search-bar.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.zha-search-bar input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font: inherit;
+  font-size: 20px;
+  color: #000;
+}
+
+/* 2. WEBGL PARAMETRIC OPTICAL REFRACTION HERO */
+.zha-hero {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  background: #000;
+}
+#zhaWebglHero {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.zha-hero-vignette {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.34) 0%, transparent 38%, rgba(0,0,0,0.85) 100%);
+}
+.zha-hero-text {
+  position: absolute;
+  left: 36px;
+  bottom: 52px;
+  right: 36px;
+  z-index: 5;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+.zha-display-stack span {
+  display: block;
+  font-size: clamp(44px, 6.4vw, 92px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.032em;
+}
+.zha-hero-pills {
+  display: flex;
+  gap: 8px;
+}
+.zha-slide-pill {
+  padding: 7px 14px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255,255,255,0.28);
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: all 0.25s;
+}
+.zha-slide-pill.active, .zha-slide-pill:hover {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+}
+
+/* 3. PARAMETRIC TEAL -> WHITE SCROLL-ILLUMINATED MANIFESTO */
+.zha-manifesto {
+  padding: 150px 36px;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+.zha-manifesto-lead {
+  font-size: clamp(18px, 1.5vw, 23px);
+  color: var(--muted);
+  margin-bottom: 26px;
+  font-weight: 400;
+}
+.zha-manifesto-clip {
+  font-size: clamp(30px, 3.6vw, 54px);
+  font-weight: 400;
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+}
+.zha-word {
+  color: var(--teal-dim);
+  transition: color 0.1s linear;
+}
+
+/* 4. FULL-BLEED SILENT ARCHITECTURAL VIDEO INTERLUDE */
+.zha-bleed-reel {
+  width: 100%;
+  height: min(78vh, 740px);
+  overflow: hidden;
+  background: #080b10;
+}
+.zha-bleed-reel video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ASYMMETRIC HEADING SPLIT */
+.heading-side {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 32px;
+  margin-bottom: 52px;
+  align-items: start;
+}
+.zha-eyebrow {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  padding-top: 8px;
+}
+.zha-h2 {
+  font-size: clamp(32px, 3.3vw, 48px);
+  font-weight: 400;
+  letter-spacing: -0.024em;
+  line-height: 1.12;
+}
+.zha-sub {
+  margin-top: 14px;
+  max-width: 620px;
+  font-size: 17px;
+  line-height: 1.5;
+  color: #b3b3b3;
+}
+
+/* 5. HORIZONTAL PEEK FOCUS-CAROUSEL + 76PX FROSTED-GLASS CIRCULAR ARROWS */
+.peek-sec {
+  padding: 140px 0 110px;
+  position: relative;
+  overflow: hidden;
+}
+.peek-viewport {
+  position: relative;
+  width: 100%;
+}
+.peek-track {
+  display: flex;
+  gap: 24px;
+  padding: 0 11vw;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.peek-slide {
+  flex: 0 0 78vw;
+  height: min(68vh, 620px);
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: relative;
+  background: #141414;
+}
+.peek-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s ease;
+}
+.peek-slide:hover img {
+  transform: scale(1.03);
+}
+.peek-inset-card {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  background: var(--card-cool);
+  color: #000000;
+  border-radius: 10px;
+  padding: 22px 26px;
+}
+.peek-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.black-pill {
+  background: #000000;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 5px 11px;
+  border-radius: 9999px;
+}
+.peek-counter {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.peek-counter span {
+  color: #777;
+}
+.peek-inset-card h3 {
+  font-size: clamp(20px, 2vw, 30px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.frosted-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 72px;
+  height: 72px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #ffffff;
+  font-size: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s, background 0.25s;
+}
+.frosted-arrow:hover {
+  background: rgba(255, 255, 255, 0.34);
+  transform: translateY(-50%) scale(1.06);
+}
+.frosted-arrow.prev { left: calc(11vw - 36px); }
+.frosted-arrow.next { right: calc(11vw - 36px); }
+
+/* 6. 3-COLUMN 1PX-HAIRLINE EXPERTISE & COMPANIES GRID */
+.expertise-sec {
+  padding: 60px 0 130px;
+}
+.hairline-3grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+.zha-cell {
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  transition: background 0.3s;
+}
+.zha-cell:hover {
+  background: rgba(255,255,255,0.035);
+}
+.zha-cell-img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #111;
+}
+.zha-cell-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+.zha-cell:hover .zha-cell-img img {
+  transform: scale(1.05);
+}
+.zha-cell-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 18px;
+}
+.zha-cell-sub {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+/* ZHA BUTTONS */
+.btn-solid-white {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 22px;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #000000;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  transition: opacity 0.2s;
+}
+.btn-solid-white:hover { opacity: 0.86; }
+.btn-ghost-white {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 22px;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.4);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  transition: background 0.25s;
+}
+.btn-ghost-white:hover { background: rgba(255,255,255,0.12); }
+
+/* 7. LAYERED ABOUT PRACTICE + FLOATING WATCH NOW FROSTED CIRCLE */
+.layered-practice {
+  position: relative;
+  margin: 0 36px 90px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  min-height: 560px;
+  padding: 64px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 40px;
+  align-items: center;
+}
+.layered-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.36);
+}
+.layered-left, .layered-right {
+  position: relative;
+  z-index: 2;
+}
+.floating-studio-card {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  aspect-ratio: 16 / 10.5;
+  box-shadow: 0 28px 60px rgba(0,0,0,0.65);
+  border: 1px solid rgba(255,255,255,0.18);
+}
+.floating-studio-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.watch-now-circle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 116px;
+  height: 116px;
+  border-radius: 9999px;
+  background: rgba(255,255,255,0.2);
+  border: 1px solid rgba(255,255,255,0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+.watch-now-circle:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: rgba(255,255,255,0.34);
+}
+
+/* 8. ELEVATED #141414 ROUNDED RESEARCH & ENERGY VIDEO SPLIT CARD */
+.elevated-split {
+  margin: 0 36px 36px;
+  background: var(--card-dark);
+  border-radius: var(--radius);
+  padding: 48px;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 44px;
+  align-items: center;
+}
+.elevated-split.mirrored {
+  grid-template-columns: 1.15fr 1fr;
+}
+.rounded-reel {
+  border-radius: var(--radius);
+  overflow: hidden;
+  aspect-ratio: 16 / 9.5;
+  background: #000;
+}
+.rounded-reel video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* FULLSCREEN STUDIO FILM MODAL */
+.film-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(0,0,0,0.92);
+  backdrop-filter: blur(16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.film-modal.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.film-modal video {
+  width: min(1160px, 92vw);
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+.film-close {
+  position: absolute;
+  top: 26px;
+  right: 32px;
+  padding: 10px 18px;
+  border-radius: 9999px;
+  background: #fff;
+  color: #000;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* 9. INSET ROUNDED MONOCHROME ARCHITECTURAL FOOTER */
+.zha-footer {
+  position: relative;
+  margin: 56px 36px 36px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  padding: 56px;
+  border: 1px solid rgba(255,255,255,0.14);
+}
+.zha-footer-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) brightness(0.26);
+}
+.zha-footer-inner {
+  position: relative;
+  z-index: 2;
+}
+.zha-footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+.zha-footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  font-size: 12px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.zha-footer-bottom {
+  margin-top: 44px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,0.18);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 18px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #c2c2c2;
+}
+
+.design-Floating-Bar {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 105;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(18,18,22,0.82);
+  border: 1px solid rgba(255,255,255,0.25);
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  backdrop-filter: blur(14px);
+}
+.design-Floating-Bar a {
+  padding: 4px 10px;
+  border-radius: 9999px;
+  opacity: 0.72;
+  transition: all 0.2s;
+}
+.design-Floating-Bar a.current, .design-Floating-Bar a:hover {
+  background: #fff;
+  color: #000;
+  opacity: 1;
+}
+
+@media (max-width: 1024px) {
+  .zha-inline-nav { display: none; }
+  .zha-burger { display: inline-flex; }
+  .zha-mega { grid-template-columns: 1fr; }
+  .zha-mega-preview { display: none; }
+  .heading-side { grid-template-columns: 1fr; gap: 10px; }
+  .hairline-3grid { grid-template-columns: 1fr; }
+  .layered-practice, .elevated-split, .elevated-split.mirrored {
+    grid-template-columns: 1fr;
+    margin: 0 16px 24px;
+    padding: 28px;
+  }
+  .zha-footer { margin: 24px 16px; padding: 32px; }
+  .frosted-arrow { width: 52px; height: 52px; }
+}

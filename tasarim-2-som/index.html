@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ŞEHREMİNİ GRUP — Tasarım 02 (SOM Referans Konsepti)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Inter:wght@200;300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../ortak/js/lenis.css" />
+  <link rel="stylesheet" href="./stil.css" />
+</head>
+<body>
+
+  <!-- 1. FIXED 59PX SOLID BLACK SOM ARCHITECTURAL HEADER -->
+  <nav class="som-nav" aria-label="Ana menü">
+    <div class="som-nav-inner">
+      <div class="som-left">
+        <a href="#top" class="som-wordmark">ŞEHREMİNİ</a>
+        <div class="som-links">
+          <div id="megaTrigger"><span>Projeler</span><span style="font-size:10px">▾</span></div>
+          <a href="#spotlight">Miras & Fikirler</a>
+          <a href="#sirketler">Şirketler</a>
+          <a href="#haberler">Haberler</a>
+          <a href="#kultur">Vakıf & Kültür</a>
+        </div>
+      </div>
+
+      <div class="som-tools">
+        <div class="lang-switch">
+          <span class="active">TR</span> &nbsp;|&nbsp; <span>EN</span>
+        </div>
+        <a href="#iletisim">İletişim</a>
+        <button type="button" id="searchOpenBtn" aria-label="Arama çekmecesini aç" style="display:inline-flex;align-items:center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.5">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 3-COLUMN HOVER MEGA-MENU + HEAVY BACKDROP BLUR -->
+  <div class="mega-backdrop" id="megaBackdrop"></div>
+  <div class="mega-panel" id="megaPanel">
+    <div class="som-container">
+      <div class="mega-cols">
+        <a href="#dizin">Sağlık Yapıları</a>
+        <a href="#dizin">Kentsel Dönüşüm</a>
+        <a href="#dizin">Yenilenebilir Enerji (~700 MWe)</a>
+        <a href="#dizin">İdari & Kamu Yapıları</a>
+        <a href="#dizin">Mimari Koruma & Restorasyon</a>
+        <a href="#dizin">Organize Sanayi Bölgeleri</a>
+        <a href="#dizin">Kültür ve Eğitim Kampüsleri</a>
+        <a href="#dizin">Turizm, Otel & Kıyı Yapıları</a>
+        <a href="#dizin">Şehir & Bölge İmar Planları</a>
+      </div>
+    </div>
+    <div class="mega-footer">
+      <div class="som-container" style="padding-left:0">
+        <a href="#dizin">46 Seçili Projenin Tamamını Görüntüle →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT SLIDE-OVER SEARCH & ACCORDION FILTER DRAWER -->
+  <aside class="search-drawer" id="searchDrawer" aria-label="Site içi arama">
+    <div>
+      <button type="button" id="searchCloseBtn" style="font-size:26px;font-weight:200">×</button>
+      <input type="search" class="som-search-input" placeholder="Proje, şehir veya şirket ara" />
+
+      <div style="margin-top:34px;font-size:13px;font-weight:600">Filtrele</div>
+      <div class="filter-acc">
+        <details open>
+          <summary><span>Sektör & Uzmanlık</span><span>+</span></summary>
+          <div class="tags">
+            <span>Sağlık Yapıları</span><span>Kentsel Dönüşüm</span><span>Enerji (GES/RES)</span><span>Turizm</span><span>OSB & Sanayi</span>
+          </div>
+        </details>
+        <details>
+          <summary><span>Grup Şirketleri (6)</span><span>+</span></summary>
+          <div class="tags">
+            <span>Şehremini Proje</span><span>Şehremini Yapı</span><span>Şehremini Enerji</span><span>ACS Marmara</span><span>Şehremini Global</span><span>ENR İlaç Medikal</span>
+          </div>
+        </details>
+        <details>
+          <summary><span>Bölge & Ofisler</span><span>+</span></summary>
+          <div class="tags">
+            <span>Ankara</span><span>İstanbul</span><span>Balıkesir / Bandırma</span><span>Kahramanmaraş</span><span>Mersin</span><span>Muğla</span>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:18px;font-size:13px">
+      <button type="button" style="color:var(--muted)">Tümünü Temizle</button>
+      <a href="#dizin" onclick="document.getElementById('searchCloseBtn').click()" style="font-weight:600">Sonuçları Gör →</a>
+    </div>
+  </aside>
+
+  <!-- 2. STICKY PINNED 100VH 3-VIDEO HERO CURTAIN -->
+  <div class="hero-spacer" id="top">
+    <section class="hero-pinned" aria-label="Öne çıkan mimari filmler">
+      <div class="hero-slide active" data-eyebrow="Planlama & Mimarlık" data-headline="Şehri planlıyor, 131.500 m² kamu ve sağlık yapısıyla geleceği kuruyoruz.">
+        <video src="../ortak/medya/vid-hero-metropolis.mp4" autoplay muted loop playsinline></video>
+      </div>
+      <div class="hero-slide" data-eyebrow="İnşaat & Taahhüt" data-headline="6 uzman şirketle arsadan anahtar teslim üstyapıya bütüncül mühendislik.">
+        <video src="../ortak/medya/vid-construction-crane.mp4" autoplay muted loop playsinline></video>
+      </div>
+      <div class="hero-slide" data-eyebrow="Yenilenebilir Enerji" data-headline="Güneş, rüzgâr, su ve biyogazda yaklaşık 700 MWe enerji yatırımına mühendislik.">
+        <video src="../ortak/medya/vid-solar-energy.mp4" autoplay muted loop playsinline></video>
+      </div>
+
+      <div class="hero-overlay-content">
+        <div class="som-container">
+          <span class="eyebrow-bold" id="heroEyebrow">Planlama & Mimarlık</span>
+          <h1 class="hero-headline" id="heroHeadline">
+            Şehri planlıyor, 131.500 m² kamu ve sağlık yapısıyla geleceği kuruyoruz.
+          </h1>
+
+          <div class="hero-controls">
+            <div class="hero-dots" id="heroDots">
+              <button type="button" class="h-dot active" data-slide="0" aria-label="Slayt 1"></button>
+              <button type="button" class="h-dot" data-slide="1" aria-label="Slayt 2"></button>
+              <button type="button" class="h-dot" data-slide="2" aria-label="Slayt 3"></button>
+            </div>
+            <button type="button" class="hero-play-btn" id="heroPlayToggle" aria-label="Videoyu Duraklat/Oynat">||</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MAIN BLACK MONOLITH SLIDING OVER PINNED HERO -->
+  <main class="som-main">
+
+    <!-- SECTION 1: 4-UP NEWS & MILESTONES HAIRLINE STRIP -->
+    <section class="som-container" id="haberler">
+      <div class="four-up-grid">
+        <article class="hairline-card">
+          <div class="card-thumb"><img src="../ortak/medya/img-enerji-ges.svg" alt="Burdur GES" /></div>
+          <span class="eyebrow-bold">Basın Bülteni</span>
+          <h2 class="card-h3">Burdur güneş santrali yatırımını Ford Otosan hayata geçiriyor</h2>
+          <span class="card-date">28 Nisan 2023 · Yenilenebilir Enerji</span>
+        </article>
+
+        <article class="hairline-card">
+          <div class="card-thumb"><img src="../ortak/medya/img-proje-hastane.svg" alt="ENR İlaç Medikal" /></div>
+          <span class="eyebrow-bold">Grup Haberi</span>
+          <h2 class="card-h3">ENR İlaç Medikal ile ilaç, medikal tedarik ve sağlık turizmi yatırımlarına başladık</h2>
+          <span class="card-date">24 Ocak 2023 · Sağlık</span>
+        </article>
+
+        <article class="hairline-card">
+          <div class="card-thumb"><img src="../ortak/medya/img-sanayi-osb.svg" alt="ACS Marmara" /></div>
+          <span class="eyebrow-bold">Sanayi Yatırımı</span>
+          <h2 class="card-h3">ACS Marmara, Bandırma Marmara OSB’de ihracat odaklı üretime hazırlanıyor</h2>
+          <span class="card-date">24 Ocak 2023 · Sanayi</span>
+        </article>
+
+        <article class="hairline-card">
+          <div class="card-thumb"><img src="../ortak/medya/img-yapi-santiye.svg" alt="Marmara OSB Temel" /></div>
+          <span class="eyebrow-bold">Kilometre Taşı</span>
+          <h2 class="card-h3">Planlamasında yer aldığımız Marmara Yüksek Teknoloji OSB’de ilk temel atıldı</h2>
+          <span class="card-date">15 Nisan 2022 · Şehircilik</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 4 / 12 ASYMMETRIC PURPOSE STATEMENT -->
+    <section class="som-container">
+      <div class="purpose-split">
+        <div class="purpose-left">
+          <span class="eyebrow-bold">Amacımız</span>
+        </div>
+        <div class="purpose-right">
+          2011 yılından bu yana <a href="#sirketler">altı uzman grup şirketiyle</a> şehir planlama, <a href="#spotlight">mimarlık ve kamu yapıları</a>, inşaat, <a href="#haberler">~700 MWe yenilenebilir enerji</a>, sanayi ve sağlık alanlarında <a href="#kultur">geleceğin şehirlerini</a> birlikte inşa eden multidisipliner bir kolektifiz.
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SPOTLIGHT PACKAGE (11/5 FEATURED + 4-UP MIXED ASPECT RATIO STRIP) -->
+    <section class="som-container spotlight-sec" id="spotlight">
+      <h2 class="som-h1">Çizdiklerimiz Bugün Ayakta</h2>
+      <p class="som-lead">
+        Arsadan ruhsata, mimari avan projeden anahtar teslim yapıma kadar tüm disiplinleri tek çatı altında buluşturarak Türkiye'nin dört bir yanında kalıcı kamusal ve özel yapılar üretiyoruz.
+      </p>
+
+      <div class="spotlight-11-5">
+        <div class="spot-media">
+          <img src="../ortak/medya/img-blueprint-cad.svg" alt="Mimari Kesit ve Masterplan Paftası" />
+        </div>
+        <div class="spot-info">
+          <div>
+            <span class="eyebrow-bold">Mimari Monograf</span>
+            <h2>Pazarcık Devlet Hastanesi & 131.500 m² Kamusal Tasarım Deneyimi</h2>
+            <p>
+              28.802 m² kapalı alana sahip Pazarcık Devlet Hastanesi, Tokat Aile ve Sosyal Hizmetler Binası ve RTÜK İstanbul Hizmet Binası gibi yüksek teknik standartlı kamu projelerinde çizim masasından şantiye teslimine uzanan tam mutabakat.
+            </p>
+          </div>
+          <span class="card-date" style="margin-top:28px">2011 – 2026 · 46 Seçili Proje</span>
+        </div>
+      </div>
+
+      <!-- 4-Up Mixed Natural Aspect Ratios Strip -->
+      <div class="four-up-grid" style="border-bottom:none;padding-top:10px">
+        <article class="hairline-card">
+          <div class="card-thumb ratio-16-9"><img src="../ortak/medya/img-kurucesme-otel.svg" alt="Mandarin Oriental Kuruçeşme" /></div>
+          <span class="eyebrow-bold">Turizm & Kıyı</span>
+          <h3 class="card-h3">Mandarin Oriental Kuruçeşme</h3>
+          <span class="card-date">Beşiktaş, İstanbul</span>
+        </article>
+
+        <article class="hairline-card">
+          <div class="card-thumb ratio-4-5"><img src="../ortak/medya/img-silifke-kalesi.svg" alt="Silifke Kalesi" /></div>
+          <span class="eyebrow-bold">Koruma & Restorasyon</span>
+          <h3 class="card-h3">Silifke Kalesi Ziyaretçi Merkezi</h3>
+          <span class="card-date">Silifke, Mersin · 2018</span>
+        </article>
+
+        <article class="hairline-card">
+          <div class="card-thumb ratio-4-3"><img src="../ortak/medya/img-bodrum-loft.svg" alt="Bodrum Loft" /></div>
+          <span class="eyebrow-bold">Turizm Yerleşimi</span>
+          <h3 class="card-h3">Bodrum Loft Yamaç Mimarisi</h3>
+          <span class="card-date">Bodrum, Muğla</span>
+        </article>
+
+        <article class="hairline-card">
+          <div class="card-thumb ratio-3-2"><img src="../ortak/medya/img-aybu-kampus.svg" alt="AYBÜ Yaşam Merkezi" /></div>
+          <span class="eyebrow-bold">Kültür & Eğitim</span>
+          <h3 class="card-h3">Yıldırım Beyazıt Üniversitesi Yaşam Merkezi</h3>
+          <span class="card-date">Çubuk, Ankara</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 4: 6 GROUP COMPANIES HAIRLINE MATRIX -->
+    <section class="som-container companies-sec" id="sirketler">
+      <span class="eyebrow-bold">Grup Yapısı</span>
+      <h2 class="som-h1">Altı Şirket, Tek Mühendislik Disiplini</h2>
+
+      <div class="companies-matrix">
+        <div class="comp-cell">
+          <span class="eyebrow-bold" style="color:var(--muted)">01 · Planlama & Mimarlık</span>
+          <h3>Şehremini Proje</h3>
+          <p>Kamu kurumlarına ve özel sektöre şehir planlama, mimarlık, kentsel dönüşüm, restorasyon ve müşavirlik hizmeti verir.</p>
+        </div>
+        <div class="comp-cell">
+          <span class="eyebrow-bold" style="color:var(--muted)">02 · İnşaat & Taahhüt</span>
+          <h3>Şehremini Yapı</h3>
+          <p>Grubun geliştirdiği projelerde yüklenici olarak yer alır; üstyapı, restorasyon uygulaması ve anahtar teslim iç mimari yürütür.</p>
+        </div>
+        <div class="comp-cell">
+          <span class="eyebrow-bold" style="color:var(--muted)">03 · Yenilenebilir Enerji</span>
+          <h3>Şehremini Enerji</h3>
+          <p>Güneş, rüzgâr, su ve biyogazda yaklaşık 700 MWe büyüklüğünde enerji yatırımına hizmet verir ve enerji portföyünü yönetir.</p>
+        </div>
+        <div class="comp-cell">
+          <span class="eyebrow-bold" style="color:var(--muted)">04 · Sanayi & Üretim</span>
+          <h3>ACS Marmara</h3>
+          <p>Bandırma’daki Marmara Yüksek Teknoloji ve Makine İhtisas OSB’de üretim ve ihracat odaklı sanayi yatırımını yürütür.</p>
+        </div>
+        <div class="comp-cell">
+          <span class="eyebrow-bold" style="color:var(--muted)">05 · Dış Ticaret</span>
+          <h3>Şehremini Global</h3>
+          <p>Ülkemiz ürünlerinin ihracat imkânlarını ve küresel pazar çeşitliliğini artırmak amacıyla ithalat ve ihracat operasyonları yürütür.</p>
+        </div>
+        <div class="comp-cell">
+          <span class="eyebrow-bold" style="color:var(--muted)">06 · İlaç & Sağlık Turizmi</span>
+          <h3>ENR İlaç Medikal</h3>
+          <p>Ecza deposu ve A Grubu seyahat acentası olarak ilaç, medikal ürün tedariki ve uluslararası sağlık turizmi alanında çalışır.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: LEFT-BLEED VIGNETTE + SERIF PULL-QUOTE + INVERTING GHOST CTA -->
+    <section class="vignette-split" id="kultur">
+      <div class="vignette-bleed">
+        <img src="../ortak/medya/img-studio-merdiven.svg" alt="Şehremini Tasarım Ofisi" />
+        <div class="vignette-cap">
+          Ankara Merkez, İstanbul İmes ve Bandırma OSB stüdyolarımız<br/>
+          © Şehremini Grup Mimari Arşivi
+        </div>
+      </div>
+
+      <div class="quote-col">
+        <div style="border-top:1px solid var(--line);padding-top:42px">
+          <blockquote class="serif-pullquote">
+            “Kazandığımızı toplumla paylaşmak, bir yapıyı ayakta tutan temel kadar vazgeçilmezdir. Ersoy Eğitim Kültür ve Sanat Vakfı ile 2022’den beri eğitim, kültür ve sanata kalıcı destek veriyoruz.”
+          </blockquote>
+          <div class="quote-attr">
+            Ersoy Eğitim Kültür ve Sanat Vakfı
+            <span>Şehremini Grup Sosyal Sorumluluk & Sürdürülebilirlik Platformu</span>
+          </div>
+          <a href="#iletisim" class="som-ghost-btn">Vakfı & Kariyeri Tanıyın</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTRAST-FLIP WHITE PORTFOLIO DIRECTORY (SOM /projects signature polarity shift) -->
+    <section class="white-directory" id="dizin">
+      <div class="som-container">
+        <div class="dir-bar">
+          <div>
+            <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em">Seçili Proje Dizini</div>
+            <h2 style="font-size:32px;font-weight:200;margin-top:4px">Portföy Arşivi (46 Proje)</h2>
+          </div>
+          <div class="dir-filters">
+            <button type="button" class="dir-chip active" data-cat="all">Tümü</button>
+            <button type="button" class="dir-chip" data-cat="kamu">Sağlık & Kamu</button>
+            <button type="button" class="dir-chip" data-cat="turizm">Turizm & Kıyı</button>
+            <button type="button" class="dir-chip" data-cat="sanayi">OSB & Dönüşüm</button>
+          </div>
+        </div>
+
+        <div class="dir-rows" id="dirRows">
+          <div class="dir-row" data-cat="kamu"><strong>Pazarcık Devlet Hastanesi</strong><span>Sağlık Yapıları · 28.802 m²</span><span>Kahramanmaraş</span><span style="text-align:right">Tamamlandı</span></div>
+          <div class="dir-row" data-cat="turizm"><strong>Mandarin Oriental Kuruçeşme</strong><span>Turizm & Kıyı Planlama</span><span>Beşiktaş, İstanbul</span><span style="text-align:right">Seçili Proje</span></div>
+          <div class="dir-row" data-cat="sanayi"><strong>Marmara Yüksek Teknoloji ve Makine İhtisas OSB</strong><span>Sanayi & Üretim Masterplanı</span><span>Bandırma, Balıkesir</span><span style="text-align:right">2020–Devam</span></div>
+          <div class="dir-row" data-cat="kamu"><strong>RTÜK İstanbul Hizmet Binası</strong><span>İdari Yapılar · 1.986 m²</span><span>Beşiktaş, İstanbul</span><span style="text-align:right">2015</span></div>
+          <div class="dir-row" data-cat="turizm"><strong>Bodrum Loft</strong><span>Turizm & Yaşam Mimarisi</span><span>Bodrum, Muğla</span><span style="text-align:right">Tamamlandı</span></div>
+          <div class="dir-row" data-cat="kamu"><strong>Silifke Kalesi Ziyaretçi Merkezi</strong><span>Mimari Koruma & Restorasyon</span><span>Silifke, Mersin</span><span style="text-align:right">2018</span></div>
+          <div class="dir-row" data-cat="kamu"><strong>Tokat Aile ve Sosyal Hizmetler Binası</strong><span>Kamu Yapısı · 5.432 m²</span><span>Merkez, Tokat</span><span style="text-align:right">Tamamlandı</span></div>
+          <div class="dir-row" data-cat="sanayi"><strong>Samsun Canik Kentsel Dönüşüm</strong><span>Şehir ve Bölge Planlama</span><span>Canik, Samsun</span><span style="text-align:right">Masterplan</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: MINIMAL ARCHITECTURAL SOM FOOTER -->
+    <footer class="som-footer" id="iletisim">
+      <div class="som-container">
+        <div class="som-footer-row" style="padding-bottom:36px;border-bottom:1px solid var(--line)">
+          <div>
+            <div style="font-size:22px;font-weight:200">Şehremini Grup — Planlama, Mimarlık, İnşaat ve Enerji</div>
+            <div style="margin-top:10px;font-size:13px;color:var(--muted)">
+              Ankara: Mustafa Kemal Mah. 2084. Sok. No:3 Çankaya (+90 312 466 14 18) &nbsp;·&nbsp; İstanbul: İmes Yönetim Merkezi, Ümraniye (+90 530 143 14 18) &nbsp;·&nbsp; Balıkesir: Bandırma Marmara OSB
+            </div>
+          </div>
+          <a href="mailto:info@sehreminiproje.com.tr" class="som-ghost-btn" style="margin-top:0;width:auto;padding:0 26px">info@sehreminiproje.com.tr</a>
+        </div>
+
+        <div class="som-footer-row" style="padding-top:26px">
+          <div class="som-footer-links">
+            <a href="../tasarim-1-bbf/index.html">Tasarım 1 (BBF Konsepti)</a>
+            <a href="../tasarim-3-zha/index.html">Tasarım 3 (ZHA Konsepti)</a>
+            <a href="../index.html">Sunum Vitrinine Dön</a>
+            <a href="#top">Gizlilik & KVKK</a>
+          </div>
+          <div style="font-size:12px;color:var(--muted)">© 2026 Şehremini Grup</div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- FLOATING DESIGN SWITCHER -->
+  <div class="design-Floating-Bar">
+    <a href="../index.html">Vitrin</a>
+    <a href="../tasarim-1-bbf/index.html">01 · BBF</a>
+    <a href="./index.html" class="current">02 · SOM</a>
+    <a href="../tasarim-3-zha/index.html">03 · ZHA</a>
+  </div>
+
+  <script src="../ortak/js/lenis.min.js"></script>
+  <script src="../ortak/js/gsap.min.js"></script>
+  <script src="../ortak/js/ScrollTrigger.min.js"></script>
+  <script src="./uygulama.js"></script>
+</body>
+</html>
